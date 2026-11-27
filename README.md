@@ -61,18 +61,19 @@ All preprocessing is learned exclusively from training data and applied identica
 
 ## Repository Structure
 
-```
-stylesense-pipeline/
-│
+```text
+nlp-retail-pipeline/
 ├── data/
-│   └── reviews.csv                 # Raw dataset — 18,442 anonymised reviews
-│
-├── pipeline_project.ipynb          # Main notebook: EDA → pipeline → tuning → evaluation
-├── pipeline_model.py               # Single source of truth for all transformer classes
-├── dashboard.py                    # Streamlit interactive dashboard (4 tabs)
-├── pipeline_payload.pkl            # Serialised trained pipeline + test data
-│
-└── README.md                       # This file
+│   └── reviews.csv                        # Raw dataset — 18,442 anonymised reviews
+├── pipeline_project.ipynb                 # Main notebook: EDA → pipeline → tuning → evaluation
+├── pipeline_model.py                      # Single source of truth for all transformer classes
+├── dashboard.py                           # Streamlit interactive dashboard (4 tabs)
+├── pipeline_payload.pkl                   # Serialised trained pipeline + test data
+├── StyleSense_ML_Pipeline_Report.pdf      # Written project report (PDF)
+├── README.md                              # Documentation
+├── LICENSE                                # MIT License
+└── .gitignore                             # Git ignore rules
+
 ```
 
 > `pipeline_model.py` is imported by **both** the notebook and `dashboard.py` — ensures pickle deserialisation always works without redefining classes.
@@ -390,8 +391,8 @@ Four live tabs — all metrics computed from the real pipeline, no hardcoded val
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/stylesense/recommendation-pipeline.git
-cd recommendation-pipeline
+git clone https://github.com/eaamankwah/nlp-retail-pipeline.git
+cd nlp-retail-pipeline
 
 # 2. Create and activate a virtual environment
 python -m venv venv
@@ -460,12 +461,14 @@ print(f"{'Recommended ✓' if pred else 'Not Recommended ✗'}  ({max(proba):.1%
 streamlit run dashboard.py
 ```
 
+A full write-up of the methodology, results framing, business value, and limitations is available in [NLP Retail Pipeline Report](./StyleSense_ML_Pipeline_Report.pdf)
+
 | Tab | Key Content |
 |---|---|
-| **📊 Dataset Overview** | KPI cards, class distribution, recommendation rate by age + department, review word count by label, raw data sample |
-| **🎯 Model Performance** | Accuracy/Precision/Recall/F1 cards, ConfusionMatrixDisplay, per-class bar chart, confidence histogram |
-| **🔍 Feature Analysis** | `clf.coef_[0]` bar chart, feature type filter (TF-IDF / spaCy NLP / Structured), adjustable top-N |
-| **✨ Live Prediction** | Form → `pipeline.predict()` → confidence bar + spaCy NER entity breakdown + normalised TF-IDF tokens |
+| ** Dataset Overview** | KPI cards, class distribution, recommendation rate by age + department, review word count by label, raw data sample |
+| ** Model Performance** | Accuracy/Precision/Recall/F1 cards, ConfusionMatrixDisplay, per-class bar chart, confidence histogram |
+| ** Feature Analysis** | `clf.coef_[0]` bar chart, feature type filter (TF-IDF / spaCy NLP / Structured), adjustable top-N |
+| ** Live Prediction** | Form → `pipeline.predict()` → confidence bar + spaCy NER entity breakdown + normalised TF-IDF tokens |
 
 ---
 
